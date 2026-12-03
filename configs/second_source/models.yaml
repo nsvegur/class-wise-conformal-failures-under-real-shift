@@ -1,0 +1,17 @@
+# Same list as configs/models.yaml, so that every configuration set is complete.
+# The three Mapillary-trained runs are passed with --runs (see scripts/generality.py).
+models:
+  - {run: deeplabv3plus_r101_cityscapes_pretrained, name: DeepLabV3+ R101, arch: cnn, family: strong, source: mmsegmentation}
+  - {run: ocrnet_hr48_cityscapes_pretrained, name: OCRNet HRNet-W48, arch: cnn, family: strong, source: mmsegmentation}
+  - {run: setr_pup_vit_l_cityscapes_pretrained, name: SETR-PUP ViT-L, arch: transformer, family: strong, source: mmsegmentation}
+  - {run: segformer_b2_cityscapes_pretrained, name: SegFormer-B2, arch: transformer, family: strong, source: huggingface}
+  - {run: segformer_b5_cityscapes_pretrained, name: SegFormer-B5, arch: transformer, family: strong, source: huggingface}
+  - {run: mask2former_r50_cityscapes_pretrained, name: Mask2Former R50, arch: mask, family: strong, source: huggingface}
+  - {run: mask2former_swin_t_cityscapes_pretrained, name: Mask2Former Swin-T, arch: mask, family: strong, source: huggingface}
+  - {run: mask2former_swin_l_cityscapes_pretrained, name: Mask2Former Swin-L, arch: mask, family: strong, source: huggingface}
+  - {run: oneformer_swin_l_cityscapes_pretrained, name: OneFormer Swin-L, arch: mask, family: strong, source: huggingface}
+  - {run: eomt_l_cityscapes_pretrained, name: EoMT ViT-L, arch: mask, family: strong, source: huggingface}
+  - {run: rein_dinov2_l_cityscapes_pretrained, name: Rein DINOv2-L, arch: mask, family: strong, source: rein}
+  - {run: bisenetv2_cityscapes, name: BiSeNetV2-MoE, arch: moe, family: moe, source: own}
+  - {run: ddrnet_cityscapes, name: DDRNet-MoE, arch: moe, family: moe, source: own}
+  - {run: segformer_cityscapes, name: SegFormer-MoE, arch: moe, family: moe, source: own}

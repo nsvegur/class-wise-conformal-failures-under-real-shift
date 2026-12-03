@@ -1,0 +1,44 @@
+[project]
+name = "class-wise-conformal-failures-under-real-shift"
+version = "1.0.0"
+description = "Class-wise conformal coverage of semantic segmentation models under real and synthetic distribution shift: measurement, cause and repair."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = "==3.12.*"
+# Exact versions used for the paper; uv.lock pins the rest.
+dependencies = [
+    "huggingface-hub==0.36.2",
+    "matplotlib==3.11.2",
+    "numpy==2.5.2",
+    "pandas==3.1.0",
+    "pillow==12.3.0",
+    "pyyaml==6.0.3",
+    "safetensors==0.8.0",
+    "scikit-learn==1.9.0",
+    "scipy==1.18.1",
+    "tokenizers==0.22.2",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+    "transformers==4.57.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+# Linux (GPU box): CUDA 12.6 wheels. macOS uses the default PyPI wheels.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

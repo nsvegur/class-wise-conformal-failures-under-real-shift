@@ -1,0 +1,41 @@
+# Land-cover domain (OpenEarthMap, section 7). Select with CCU_CONFIG_DIR=configs/oem.
+# Source: Europe. Calibration and held-out images are disjoint from the models' training images (60/20/20 per region).
+num_classes: 8
+class_names: [bareland, rangeland, developed space, road, tree, water, agriculture, building]
+
+source: oem_europe_calib              # European images, 20% per region: the calibration set
+no_shift_control: oem_europe_heldout  # European images, another 20% per region
+
+natural:                              # the five other continents, every labelled image
+  - oem_africa
+  - oem_asia
+  - oem_north_america
+  - oem_south_america
+  - oem_oceania
+
+synthetic:                            # same corruptions and severity (3) as Cityscapes-C, on the held-out images
+  - oem_c_brightness
+  - oem_c_contrast
+  - oem_c_defocus_blur
+  - oem_c_fog
+  - oem_c_jpeg_compression
+
+noise:
+  - oem_c_gaussian_noise
+  - oem_c_shot_noise
+
+foggy: []
+
+dataset_of:
+  oem_africa: africa
+  oem_asia: asia
+  oem_north_america: north_america
+  oem_south_america: south_america
+  oem_oceania: oceania
+
+label_protocol:                       # one annotation protocol for all regions
+  oem_africa: native
+  oem_asia: native
+  oem_north_america: native
+  oem_south_america: native
+  oem_oceania: native

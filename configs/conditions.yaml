@@ -1,0 +1,60 @@
+# Condition names as stored by the inference step (one <condition>.npz + <condition>_probs.npz per model).
+num_classes: 19
+class_names: [road, sidewalk, building, wall, fence, pole, traffic light, traffic sign, vegetation, terrain, sky,
+              person, rider, car, truck, bus, train, motorcycle, bicycle]
+
+source: cityscapes_c_clean            # clean Cityscapes val, images 0-249: the calibration set
+no_shift_control: cs_ref_val          # clean Cityscapes val, other images and cities
+
+natural:
+  - acdc_fog
+  - acdc_night
+  - acdc_rain
+  - acdc_snow
+  - bdd_val
+  - mapillary_val
+  - idd_val
+
+synthetic:                            # Cityscapes-C, severity 3, non-noise corruptions (pooled)
+  - cityscapes_c_brightness
+  - cityscapes_c_contrast
+  - cityscapes_c_defocus_blur
+  - cityscapes_c_fog
+  - cityscapes_c_jpeg_compression
+
+noise:                                # reported separately
+  - cityscapes_c_gaussian_noise
+  - cityscapes_c_shot_noise
+
+foggy:
+  - foggy_cs_beta0.005
+  - foggy_cs_beta0.01
+  - foggy_cs_beta0.02
+
+idd_c:                                # IDD-C: the first 150 IDD val images under the 7 Cityscapes-C corruptions
+  - idd_c_brightness                  # (appendix: scene x corruption)
+  - idd_c_contrast
+  - idd_c_defocus_blur
+  - idd_c_fog
+  - idd_c_gaussian_noise
+  - idd_c_jpeg_compression
+  - idd_c_shot_noise
+idd_c_images: 150                     # idd_val is restricted to these images when compared with IDD-C
+
+dataset_of:                           # which conditions share a dataset (used by the leave-dataset-out prior)
+  acdc_fog: acdc
+  acdc_night: acdc
+  acdc_rain: acdc
+  acdc_snow: acdc
+  bdd_val: bdd_val
+  mapillary_val: mapillary_val
+  idd_val: idd_val
+
+label_protocol:                       # how each natural target was labelled (robustness check, section 7)
+  acdc_fog: cityscapes                # ACDC follows the Cityscapes annotation protocol and classes
+  acdc_night: cityscapes
+  acdc_rain: cityscapes
+  acdc_snow: cityscapes
+  bdd_val: remapped                   # own protocols, mapped to the 19 Cityscapes classes by the loaders
+  mapillary_val: remapped
+  idd_val: remapped

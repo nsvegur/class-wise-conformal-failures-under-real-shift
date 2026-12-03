@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Synthetic Corruptions Understate Class-Wise Conformal Failures under Real Shift"
+type: software
+authors:
+  - family-names: Vegur
+    given-names: Nagasai
+    orcid: "https://orcid.org/0009-0001-8102-8229"
+  - family-names: Bhasme
+    given-names: Mohit Mahendra
+    orcid: "https://orcid.org/0009-0002-5621-1504"
+license: MIT
+repository-code: "https://github.com/nsvegur/class-wise-conformal-failures-under-real-shift"
+version: "1.0.0"
+date-released: "2026-12-03"
+keywords:
+  - conformal prediction
+  - semantic segmentation
+  - distribution shift
+  - uncertainty quantification

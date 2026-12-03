@@ -1,0 +1,62 @@
+# Second source: models trained on Mapillary Vistas (paper section 7). Select with CCU_CONFIG_DIR=configs/second_source.
+# Conditions keep the role names of configs/conditions.yaml (so the seeds are the same as for the main models);
+# file_of maps each role to this source's file name. In the outputs, "cityscapes_c_*" therefore means
+# Mapillary-C, "mapillary_val" means Cityscapes (a real target for these models) and "cs_ref_val" clean Mapillary.
+num_classes: 19
+class_names: [road, sidewalk, building, wall, fence, pole, traffic light, traffic sign, vegetation, terrain, sky,
+              person, rider, car, truck, bus, train, motorcycle, bicycle]
+
+source: cityscapes_c_clean            # clean Cityscapes val, images 0-249: the calibration set
+no_shift_control: cs_ref_val          # clean Cityscapes val, other images and cities
+
+natural:
+  - acdc_fog
+  - acdc_night
+  - acdc_rain
+  - acdc_snow
+  - bdd_val
+  - mapillary_val
+  - idd_val
+
+synthetic:                            # Cityscapes-C, severity 3, non-noise corruptions (pooled)
+  - cityscapes_c_brightness
+  - cityscapes_c_contrast
+  - cityscapes_c_defocus_blur
+  - cityscapes_c_fog
+  - cityscapes_c_jpeg_compression
+
+noise:                                # reported separately
+  - cityscapes_c_gaussian_noise
+  - cityscapes_c_shot_noise
+
+foggy: []                             # no Foggy Mapillary
+
+dataset_of:                           # which conditions share a dataset (used by the leave-dataset-out prior)
+  acdc_fog: acdc
+  acdc_night: acdc
+  acdc_rain: acdc
+  acdc_snow: acdc
+  bdd_val: bdd_val
+  mapillary_val: mapillary_val
+  idd_val: idd_val
+
+label_protocol:                       # how each natural target was labelled (robustness check, section 7)
+  acdc_fog: cityscapes                # ACDC follows the Cityscapes annotation protocol and classes
+  acdc_night: cityscapes
+  acdc_rain: cityscapes
+  acdc_snow: cityscapes
+  bdd_val: remapped                   # own protocols, mapped to the 19 Cityscapes classes by the loaders
+  mapillary_val: cityscapes            # this role is Cityscapes for the second source
+  idd_val: remapped
+
+file_of:                              # role name -> file stem in the second-source run folders
+  cityscapes_c_clean: mapillary_c_clean
+  cs_ref_val: map_ref_val
+  mapillary_val: cityscapes_val
+  cityscapes_c_brightness: mapillary_c_brightness
+  cityscapes_c_contrast: mapillary_c_contrast
+  cityscapes_c_defocus_blur: mapillary_c_defocus_blur
+  cityscapes_c_fog: mapillary_c_fog
+  cityscapes_c_jpeg_compression: mapillary_c_jpeg_compression
+  cityscapes_c_gaussian_noise: mapillary_c_gaussian_noise
+  cityscapes_c_shot_noise: mapillary_c_shot_noise

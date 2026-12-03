@@ -1,0 +1,6 @@
+# Four models trained by us on European OpenEarthMap images (python -m scripts.landcover train <model>).
+models:
+  - {run: oem_deeplabv3_r50, name: DeepLabV3 R50, arch: cnn, family: own, source: torchvision init}
+  - {run: oem_segformer_b2, name: SegFormer-B2, arch: transformer, family: own, source: mit-b2 init}
+  - {run: oem_upernet_convnext_t, name: UperNet ConvNeXt-T, arch: cnn, family: own, source: ADE20K init}
+  - {run: oem_dinov2_b, name: DINOv2-B linear, arch: foundation, family: own, source: dinov2-base init}

@@ -1,0 +1,4 @@
+# Land-cover domain: model outputs under ${CCU_OUTPUT_ROOT}/oem/signals/<run>/.
+signals_dirs:
+  - ${CCU_OUTPUT_ROOT}/oem/signals
+pixels_per_image: 500

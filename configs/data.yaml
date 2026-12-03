@@ -1,0 +1,12 @@
+# Paths come from the environment (.env): CCU_DATA_ROOT, CCU_OUTPUT_ROOT, CCU_CHECKPOINT_ROOT.
+# signals_dirs: folders holding one sub-folder per model run with <condition>.npz and <condition>_probs.npz.
+signals_dirs:
+  - ${CCU_OUTPUT_ROOT}/signals
+  - ${CCU_OUTPUT_ROOT}/pretrained/signals
+pixels_per_image: 500        # sampled labelled pixels stored per image
+images:
+  cityscapes_c_clean: 250    # Cityscapes val images 0-249
+  acdc_per_condition: 150
+  bdd_val: 600
+  mapillary_val: 600
+  idd_val: 600

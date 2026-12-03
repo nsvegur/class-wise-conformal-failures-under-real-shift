@@ -1,0 +1,39 @@
+# Settings behind every number in the paper.
+alpha: 0.1                 # miss level: 90% class-wise coverage
+alphas_robustness: [0.05, 0.2]
+min_pixels_per_class: 200  # a class is evaluated on a target only with >= this many held-out pixels
+
+matching:
+  error_bin: 0.05          # per-image error-rate bins for the matched comparison
+  draws: 200
+  min_matched_images: 20
+
+repair:
+  budgets: [5, 10, 20, 50]           # labelled target images
+  main_budget: 20
+  draws: 50
+  prior_weight: 25                   # fixed prior weight n0 (main text uses the cross-fitted choice)
+  prior_weight_grid: [10, 25, 50, 100, 200, 400]
+  crossfit_tie: 0.25                 # points: largest weight within this of the best cross-fitted shortfall
+  crossfit_min_pixels: 50
+
+risk_control:
+  min_pixels_per_image_class: 5
+  min_images_per_class: 20
+  prior_weight: 20
+  budgets: [5, 10, 20, 50, 100]
+  draws: 20
+
+han_pac:
+  delta: 0.05
+
+bootstrap:
+  draws: 1000
+
+validity:                  # no-shift check: random image splits of the 400 clean Cityscapes images
+  splits: 1000
+
+recording_split:           # section 7: labelled and test images from different recordings
+  groups: configs/recording_groups.json   # recording of every image, from src/data/recordings.py::build
+  budgets: [5, 20, 50]
+  draws: 50
